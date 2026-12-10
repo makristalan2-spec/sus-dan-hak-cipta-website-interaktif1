@@ -1,0 +1,67 @@
+const liveNotes = [
+    {
+      start: 0,
+      end: 13,
+      text: "Halo teman-teman, selamat datang di video pembelajaran mata kuliah multimedia. Kali ini kita membahas System Usability Scale dan aksesibilitas."
+    },
+    {
+      start: 13,
+      end: 25,
+      text: "Perkenalan anggota tim: Jerry Asmawi Cipto dengan NIM 24155033."
+    },
+    {
+      start: 25,
+      end: 33,
+      text: "Perkenalan anggota tim: Istiqomah dengan NIM 24155061."
+    },
+    {
+      start: 33,
+      end: 42,
+      text: "Perkenalan anggota tim: Apriyono dengan NIM 241555034, lalu masuk ke pengertian System Usability Scale."
+    },
+    {
+      start: 60,
+      end: 75,
+      text: "Pengertian SUS: metode untuk mengukur tingkat kemudahan penggunaan suatu aplikasi berdasarkan penilaian pengguna."
+    },
+    {
+      start: 75,
+      end: 96,
+      text: "Manfaat SUS: mengetahui kemudahan penggunaan aplikasi, membantu mengevaluasi tampilan aplikasi, serta mengetahui pengalaman pengguna."
+    },
+    {
+      start: 96,
+      end: 117,
+      text: "10 pertanyaan SUS: terdapat 10 pertanyaan dengan lima pilihan jawaban mulai dari sangat tidak setuju sampai sangat setuju."
+    },
+    {
+      start: 117,
+      end: 141,
+      text: "Perhitungan SUS: pertanyaan ganjil dikurangi 1, pertanyaan genap 5 dikurangi skor jawaban, lalu seluruh nilai dijumlahkan dan dikali 2,5."
+    },
+    {
+      start: 141,
+      end: 157,
+      text: "Pengertian hak cipta: hak eksklusif pencipta atas karya yang dihasilkan seperti gambar, musik, video, animasi, dan desain grafis."
+    },
+    {
+      start: 157,
+      end: 180,
+      text: "Creative Commons: jenis lisensi yang memberikan izin penggunaan karya dengan syarat tertentu, seperti mencantumkan nama pencipta atau larangan komersial."
+    },
+    {
+      start: 180,
+      end: 202,
+      text: "Penerapan hak cipta: perhatikan sumber gambar, musik, dan video, pastikan izin penggunaan sesuai, serta cantumkan sumber jika diwajibkan."
+    },
+    {
+      start: 202,
+      end: 238,
+      text: "Penutup: semoga materi mengenai lisensi dan hak cipta bermanfaat serta menambah pemahaman pentingnya menghargai karya orang lain. Terima kasih."
+    },
+    {
+      start: 238,
+      end: 246,
+      text: "Bagian akhir video / penutup tambahan."
+    }
+  ];

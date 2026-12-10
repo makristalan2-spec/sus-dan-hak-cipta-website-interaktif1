@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2e59">
+<meta name="description" content="Dashboard pengujian SUS dan panduan hak cipta Kelompok 13">
+<title>Kelompok 13 | SUS & Hak Cipta</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-icon">📘</div><div><b>Kelompok 13</b><small>SUS & Hak Cipta</small></div></div>
+ <div class="nav-label">Menu Utama</div>
+ <nav class="nav" id="navigation">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+  <button data-page="panduan"><span class="ico">📖</span>Panduan Penggunaan</button>
+  <button data-page="skenario"><span class="ico">🧭</span>Skenario Pengujian</button>
+  <button data-page="kuesioner"><span class="ico">☑</span>Kuesioner SUS</button>
+  <button data-page="perhitungan"><span class="ico">∑</span>Perhitungan Skor</button>
+  <button data-page="hasil"><span class="ico">📈</span>Hasil & Grafik</button>
+  <button data-page="aset"><span class="ico">🗂</span>Registri Aset</button>
+  <button data-page="lisensi"><span class="ico">⚖</span>Lisensi Creative Commons</button>
+  <button data-page="video"><span class="ico">🎬</span>Video Interaktif</button>
+  <button data-page="asisten"><span class="ico">💬</span>Asisten Tanya Jawab</button>
+  <button data-page="laporan"><span class="ico">📝</span>Laporan</button>
+  <button data-page="pengaturan"><span class="ico">⚙</span>Pengaturan & PWA</button>
+ </nav>
+ <div class="side-bottom">Versi 1.1 · Multi-file edition<br>Data tersimpan di browser ini.</div>
+</aside>
+<div class="main">
+ <div class="topbar"><h1 id="pageTitle">Dashboard</h1><div class="top-actions"><button class="iconbtn" id="themeToggle" title="Mode gelap/terang">🌙</button><button class="iconbtn" id="quickHelp" title="Bantuan">?</button></div></div>
+ <main class="content">
+
+ <section id="dashboard" class="page active">
+  <div class="hero"><div><span class="pill">Media Pembelajaran Interaktif</span><h2>Uji usability. Kelola aset. Pahami hak cipta.</h2><p>Tempat untuk menjalankan evaluasi System Usability Scale, membaca hasil pengujian, serta mendokumentasikan sumber dan lisensi aset digital.</p><button class="btn" onclick="go('kuesioner')">Mulai kuesioner SUS →</button></div><div class="hero-art">📊 ⚖️</div></div>
+  <div class="grid"><div class="stat"><small>Total responden</small><strong id="statRespondents">0</strong><span class="muted">Jawaban tersimpan</span></div><div class="stat"><small>Rata-rata SUS</small><strong id="statAverage">—</strong><span class="muted">Skala 0–100</span></div><div class="stat"><small>Aset terdaftar</small><strong id="statAssets">0</strong><span class="muted">Catatan atribusi</span></div><div class="stat"><small>Terakhir diuji</small><strong id="statLatest" style="font-size:17px">—</strong><span class="muted">Tanggal pengujian</span></div></div>
+  <div class="card"><h2>Ringkasan proyek</h2><p class="muted">Gunakan menu di sidebar untuk mengikuti alur proyek dari persiapan, pelaksanaan kuesioner, menonton video interaktif, analisis hasil, hingga dokumentasi aset.</p><div class="progress"><span id="projectProgress" style="width:0%"></span></div><small class="muted" id="progressText">0 dari 3 aktivitas data utama terisi (responden, aset, dan pengaturan tema).</small></div>
+  <div class="card"><h3>Aktivitas terbaru</h3><div id="recentActivity" class="muted">Belum ada aktivitas. Mulai dengan mengisi kuesioner atau mencatat aset.</div></div>
+ </section>
+
+ <section id="panduan" class="page"><div class="card"><h2>Panduan penggunaan</h2><ol><li><b>Persiapan:</b> buka website menggunakan browser modern dan jelaskan tujuan pengujian kepada responden.</li><li><b>Pelaksanaan:</b> minta responden mencoba sistem yang diuji, lalu mengisi sepuluh pernyataan SUS.</li><li><b>Video Interaktif:</b> tonton video pembelajaran. Setiap 1 menit akan muncul pertanyaan yang wajib dijawab benar sebelum video dilanjutkan.</li><li><b>Pengolahan:</b> skor dihitung otomatis setelah semua jawaban dan persetujuan diisi.</li><li><b>Evaluasi:</b> tinjau ringkasan dan grafik. Ekspor CSV sebagai cadangan data.</li><li><b>Dokumentasi:</b> catat semua aset pihak ketiga beserta pencipta, sumber, dan lisensinya.</li></ol><div class="notice">Data disimpan menggunakan localStorage. Data tidak otomatis tersinkron ke perangkat lain atau server.</div></div><div class="card"><h3>Arti skala SUS</h3><div class="table-wrap"><table><tr><th>Nilai</th><th>Jawaban</th></tr><tr><td>1</td><td>Sangat Tidak Setuju</td></tr><tr><td>2</td><td>Tidak Setuju</td></tr><tr><td>3</td><td>Netral</td></tr><tr><td>4</td><td>Setuju</td></tr><tr><td>5</td><td>Sangat Setuju</td></tr></table></div></div></section>
+
+ <section id="skenario" class="page"><div class="card"><h2>Skenario pengujian</h2><p class="muted">Contoh tugas yang dapat diberikan kepada responden sebelum mengisi SUS.</p>
+ <div class="scenario"><h3>01 · Menemukan fitur utama</h3><p>Mintalah responden membuka halaman utama, menemukan menu pengujian, dan menjelaskan fungsi menu yang tersedia.</p><span class="pill">Observasi: kemudahan navigasi</span></div>
+ <div class="scenario"><h3>02 · Mengisi kuesioner</h3><p>Mintalah responden menjawab seluruh sepuluh pernyataan dan mengirimkan jawaban.</p><span class="pill">Observasi: kejelasan formulir</span></div>
+ <div class="scenario"><h3>03 · Menonton video interaktif</h3><p>Mintalah responden menonton video hingga checkpoint setiap menit dan menjawab pertanyaan dengan benar.</p><span class="pill">Observasi: pemahaman materi</span></div>
+ <div class="scenario"><h3>04 · Membaca hasil</h3><p>Mintalah responden menemukan skor, memahami ringkasan, dan mengekspor hasil CSV.</p><span class="pill">Observasi: keterbacaan informasi</span></div>
+ <div class="scenario"><h3>05 · Mencatat aset</h3><p>Mintalah responden menambahkan aset beserta pencipta, URL sumber, dan lisensi.</p><span class="pill">Observasi: kemudahan input data</span></div>
+ <div class="notice">Skenario ini adalah contoh tugas. Sesuaikan dengan sistem yang benar-benar diuji dan jangan mengarahkan responden pada jawaban SUS tertentu.</div></div></section>
+
+ <section id="kuesioner" class="page">
+  <div class="card">
+   <h2>Kuesioner System Usability Scale (SUS)</h2>
+   <p class="muted">Jawab berdasarkan pengalaman setelah mencoba sistem. Pilih satu angka untuk setiap pernyataan.</p>
+   <div class="row">
+    <div><label>Nama/kode responden (opsional)</label><input id="respondent" placeholder="Contoh: R-01"></div>
+    <div><label>Sistem yang diuji</label><input id="systemName" value="Website Kelompok 13"></div>
+   </div>
+   <div class="notice">1 Sangat Tidak Setuju · 2 Tidak Setuju · 3 Netral · 4 Setuju · 5 Sangat Setuju</div>
+   <div id="questions">
+    <div class="question"><p>1. Saya berpikir akan menggunakan sistem ini lagi.</p><div class="scale"><label><input type="radio" name="q0" value="1">1</label><label><input type="radio" name="q0" value="2">2</label><label><input type="radio" name="q0" value="3">3</label><label><input type="radio" name="q0" value="4">4</label><label><input type="radio" name="q0" value="5">5</label></div></div>
+    <div class="question"><p>2. Saya merasa sistem ini rumit untuk digunakan.</p><div class="scale"><label><input type="radio" name="q1" value="1">1</label><label><input type="radio" name="q1" value="2">2</label><label><input type="radio" name="q1" value="3">3</label><label><input type="radio" name="q1" value="4">4</label><label><input type="radio" name="q1" value="5">5</label></div></div>
+    <div class="question"><p>3. Saya merasa sistem ini mudah digunakan.</p><div class="scale"><label><input type="radio" name="q2" value="1">1</label><label><input type="radio" name="q2" value="2">2</label><label><input type="radio" name="q2" value="3">3</label><label><input type="radio" name="q2" value="4">4</label><label><input type="radio" name="q2" value="5">5</label></div></div>
+    <div class="question"><p>4. Saya membutuhkan bantuan orang teknis untuk dapat menggunakan sistem ini.</p><div class="scale"><label><input type="radio" name="q3" value="1">1</label><label><input type="radio" name="q3" value="2">2</label><label><input type="radio" name="q3" value="3">3</label><label><input type="radio" name="q3" value="4">4</label><label><input type="radio" name="q3" value="5">5</label></div></div>
+    <div class="question"><p>5. Saya merasa berbagai fungsi dalam sistem ini terintegrasi dengan baik.</p><div class="scale"><label><input type="radio" name="q4" value="1">1</label><label><input type="radio" name="q4" value="2">2</label><label><input type="radio" name="q4" value="3">3</label><label><input type="radio" name="q4" value="4">4</label><label><input type="radio" name="q4" value="5">5</label></div></div>
+    <div class="question"><p>6. Saya merasa terlalu banyak ketidakkonsistenan dalam sistem ini.</p><div class="scale"><label><input type="radio" name="q5" value="1">1</label><label><input type="radio" name="q5" value="2">2</label><label><input type="radio" name="q5" value="3">3</label><label><input type="radio" name="q5" value="4">4</label><label><input type="radio" name="q5" value="5">5</label></div></div>
+    <div class="question"><p>7. Saya membayangkan kebanyakan orang akan mudah mempelajari sistem ini dengan cepat.</p><div class="scale"><label><input type="radio" name="q6" value="1">1</label><label><input type="radio" name="q6" value="2">2</label><label><input type="radio" name="q6" value="3">3</label><label><input type="radio" name="q6" value="4">4</label><label><input type="radio" name="q6" value="5">5</label></div></div>
+    <div class="question"><p>8. Saya merasa sistem ini sangat merepotkan untuk digunakan.</p><div class="scale"><label><input type="radio" name="q7" value="1">1</label><label><input type="radio" name="q7" value="2">2</label><label><input type="radio" name="q7" value="3">3</label><label><input type="radio" name="q7" value="4">4</label><label><input type="radio" name="q7" value="5">5</label></div></div>
+    <div class="question"><p>9. Saya percaya diri menggunakan sistem ini.</p><div class="scale"><label><input type="radio" name="q8" value="1">1</label><label><input type="radio" name="q8" value="2">2</label><label><input type="radio" name="q8" value="3">3</label><label><input type="radio" name="q8" value="4">4</label><label><input type="radio" name="q8" value="5">5</label></div></div>
+    <div class="question"><p>10. Saya perlu belajar banyak hal sebelum dapat menggunakan sistem ini.</p><div class="scale"><label><input type="radio" name="q9" value="1">1</label><label><input type="radio" name="q9" value="2">2</label><label><input type="radio" name="q9" value="3">3</label><label><input type="radio" name="q9" value="4">4</label><label><input type="radio" name="q9" value="5">5</label></div></div>
+   </div>
+   <label class="checkline"><input type="checkbox" id="consent"> Saya bersedia jawaban ini digunakan untuk evaluasi sistem.</label>
+   <div class="actions"><button class="btn" id="submitSus" type="button">Kirim & hitung skor</button><button class="btn secondary" id="resetSus" type="button">Reset formulir</button></div>
+   <div id="susFeedback" class="notice" hidden></div>
+  </div>
+ </section>
+
+ <section id="perhitungan" class="page"><div class="card"><h2>Cara perhitungan skor SUS</h2><p>Skor SUS dihitung dari sepuluh jawaban dengan mengubah kontribusi tiap item menjadi rentang 0–4, lalu mengalikannya dengan 2,5.</p><div class="notice"><b>Item ganjil (1, 3, 5, 7, 9):</b> kontribusi = jawaban − 1.<br><b>Item genap (2, 4, 6, 8, 10):</b> kontribusi = 5 − jawaban.<br><b>Skor akhir:</b> jumlah seluruh kontribusi × 2,5.</div><p class="muted">Skor akhir berada pada rentang 0–100. Angka ini bukan persentase keberhasilan.</p></div><div class="card"><h3>Contoh ilustrasi</h3><div class="table-wrap"><table><tr><th>Jenis item</th><th>Jawaban contoh</th><th>Kontribusi</th></tr><tr><td>Ganjil</td><td>4</td><td>4 − 1 = 3</td></tr><tr><td>Genap</td><td>2</td><td>5 − 2 = 3</td></tr></table></div><p>Jika jumlah kontribusi sepuluh item adalah 28, skor SUS = 28 × 2,5 = <b>70</b>.</p><div class="notice">Label interpretasi di dashboard merupakan kategori ringkas untuk membantu membaca hasil, bukan pengganti norma atau pedoman interpretasi yang ditetapkan dalam materi penelitian.</div></div></section>
+
+ <section id="hasil" class="page"><div class="grid"><div class="stat"><small>Jumlah responden</small><strong id="resultCount">0</strong></div><div class="stat"><small>Rata-rata skor</small><strong id="resultAverage">—</strong></div><div class="stat"><small>Interpretasi</small><strong id="resultGrade">—</strong></div><div class="stat"><small>Rentang skor</small><strong id="resultRange">—</strong></div></div><div class="card"><h2>Grafik skor SUS</h2><canvas id="chart" width="900" height="280"></canvas><small class="muted">Maksimal 25 responden terbaru ditampilkan.</small></div><div class="card"><div class="row" style="align-items:center"><h2>Riwayat pengujian</h2><div class="actions" style="justify-content:flex-end;margin:0"><button class="btn secondary" id="exportSus">Ekspor CSV</button><button class="btn danger" id="clearSus">Hapus semua</button></div></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Responden</th><th>Sistem</th><th>Skor</th><th>Label</th></tr></thead><tbody id="history"></tbody></table></div></div></section>
+
+ <section id="aset" class="page"><div class="card"><h2>Registri aset digital</h2><p class="muted">Catat asal-usul aset yang digunakan agar atribusi dapat diperiksa dan diperbarui.</p><div class="row"><div><label>Nama/judul aset</label><input id="assetTitle" placeholder="Contoh: Ilustrasi beranda"></div><div><label>Pencipta/pemegang hak</label><input id="creator" placeholder="Nama pencipta"></div></div><div class="row"><div><label>URL atau sumber</label><input id="assetSource" placeholder="https://..."></div><div><label>Lisensi</label><select id="assetLicense"><option value="">Pilih lisensi</option><option>CC BY</option><option>CC BY-SA</option><option>CC BY-NC</option><option>CC BY-ND</option><option>CC BY-NC-SA</option><option>CC BY-NC-ND</option><option>CC0</option><option>Domain Publik</option><option>Izin langsung</option><option>Karya sendiri</option><option>Lainnya/perlu diperiksa</option></select></div></div><label>Catatan penggunaan (opsional)</label><textarea id="assetNotes" placeholder="Contoh: digunakan sebagai ikon menu dashboard"></textarea><div class="actions"><button class="btn" id="addAsset">Tambah aset</button><button class="btn secondary" id="exportAssets">Ekspor registri CSV</button></div></div><div class="card"><h3>Aset terdaftar</h3><input id="assetSearch" placeholder="Cari nama aset, pencipta, atau lisensi..." style="margin-bottom:10px"><div id="assetList"></div></div></section>
+
+ <section id="lisensi" class="page"><div class="card"><h2>Panduan lisensi Creative Commons</h2><p>Lisensi Creative Commons (CC) membantu pencipta memberi izin penggunaan karya dengan syarat tertentu. Simbol dan ringkasan berikut adalah pengantar; selalu buka halaman lisensi asli sebelum memakai karya.</p><div class="table-wrap"><table><tr><th>Simbol</th><th>Ketentuan</th><th>Makna</th></tr><tr><td>BY</td><td>Attribution</td><td>Wajib memberi atribusi kepada pencipta.</td></tr><tr><td>SA</td><td>ShareAlike</td><td>Adaptasi dibagikan dengan lisensi yang sama/kompatibel.</td></tr><tr><td>NC</td><td>NonCommercial</td><td>Penggunaan dibatasi untuk tujuan nonkomersial.</td></tr><tr><td>ND</td><td>NoDerivatives</td><td>Tidak boleh membagikan materi yang telah diadaptasi.</td></tr></table></div></div><div class="card"><h3>Enam lisensi CC utama</h3><ul><li><b>CC BY:</b> atribusi; adaptasi dan penggunaan komersial diperbolehkan.</li><li><b>CC BY-SA:</b> atribusi dan adaptasi dengan lisensi serupa.</li><li><b>CC BY-ND:</b> atribusi; boleh dibagikan tanpa perubahan.</li><li><b>CC BY-NC:</b> atribusi; penggunaan nonkomersial.</li><li><b>CC BY-NC-SA:</b> nonkomersial dan adaptasi memakai lisensi serupa.</li><li><b>CC BY-NC-ND:</b> nonkomersial, tanpa distribusi adaptasi.</li></ul><p><b>CC0</b> adalah alat pelepasan hak sejauh dimungkinkan hukum, bukan salah satu dari enam lisensi CC utama.</p><div class="notice">Jangan hanya mengandalkan ikon atau label. Periksa lisensi, pemegang hak, pengecualian, dan konteks penggunaan. Informasi ini bukan nasihat hukum.</div></div></section>
+
+ <section id="video" class="page">
+  <div class="card">
+   <h2>Video Interaktif</h2>
+   <p class="muted">Tonton video pembelajaran di bawah ini. Setiap 1 menit (01:00, 02:00, 03:00, 04:00) video akan otomatis berhenti dan menampilkan pertanyaan yang <b>wajib dijawab dengan benar</b> sebelum video dilanjutkan.</p>
+   <div class="notice gold"><b>Cara kerja checkpoint:</b> Video berjalan normal → tiap 1 menit video berhenti & overlay pertanyaan muncul → pilih jawaban → jika benar video lanjut otomatis, jika salah ulangi sampai benar.</div>
+   <div class="video-wrap" id="videoWrap">
+    <video id="interactiveVideo" controls preload="metadata" playsinline>
+     <source src="video-interaktif.mp4 (1).mp4" type="video/mp4">
+     Browser Anda tidak mendukung elemen video.
+    </video>
+    <div id="videoSubtitleOverlay" class="subtitle-overlay"></div>
+    <div class="quiz-overlay" id="quizOverlay" role="dialog" aria-modal="true">
+     <div class="quiz-card">
+      <span class="quiz-eyebrow">CHECKPOINT · MENIT 01:00</span>
+      <h3>Pertanyaan Wajib</h3>
+      <p class="muted" style="margin:0">Video dijeda. Jawab pertanyaan berikut dengan benar untuk melanjutkan.</p>
+      <p class="quiz-q" id="quizQuestion">Memuat pertanyaan…</p>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div class="quiz-locked-note">Jawaban salah akan mengulang pertanyaan ini sampai benar.</div>
+      <div class="quiz-actions">
+       <button class="btn secondary" id="quizReset" type="button">Ulangi pilihan</button>
+       <button class="btn" id="quizSubmit" type="button">Periksa Jawaban</button>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="video-info">
+    <div class="video-progress"><span id="videoProgressBar"></span></div>
+    <div class="video-time" id="videoTime">00:00 / 00:00</div>
+    <div class="checkpoint-marker">🎯 Kuis tiap 60 detik</div>
+   </div>
+  </div>
+  <div class="card">
+   <h3>Catatan</h3>
+   <ul class="muted" style="margin:0;padding-left:20px">
+    <li>Checkpoint kuis diatur setiap 1 menit (60, 120, 180, 240 detik) pada <code>video.js</code>.</li>
+    <li>Teks penjelasan ditampilkan otomatis sinkron dengan waktu pemutaran video.</li>
+    <li>Pertanyaan tiap checkpoint dapat diubah pada objek <code>videoQuizzes</code> di <code>video.js</code>.</li>
+   </ul>
+  </div>
+ </section>
+
+ <section id="asisten" class="page"><div class="card"><h2>Asisten tanya jawab</h2><p class="muted">Asisten berbasis aturan/kata kunci. Coba kata: SUS, rumus, hak cipta, Creative Commons, video, checkpoint, data.</p><div class="chatbox" id="chatMessages"><div class="bubble">Halo! Saya asisten Kelompok 13. Ada yang ingin ditanyakan tentang pengujian SUS, video interaktif, atau hak cipta?</div></div><form class="chatform" id="chatForm"><input id="chatInput" placeholder="Ketik pertanyaan..." required><button class="btn">Kirim</button></form><button class="btn secondary" id="clearChat" style="margin-top:10px">Bersihkan percakapan</button></div></section>
+
+ <!-- ============ HALAMAN LAPORAN (BARU) ============ -->
+<section id="laporan" class="page">
+
+  <div class="card">
+    <h2>📄 Laporan Website Kelompok 13</h2>
+    <p class="muted">
+      Laporan resmi Kelompok 13. Silakan lihat langsung di halaman ini
+      atau unduh untuk dibaca offline.
+    </p>
+
+    <div class="actions">
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Preview Laporan</h3>
+    <iframe
+      src="LAPORAN PROYEK WEBSITE.pdf"
+      style="width:100%;height:700px;border:1px solid #ddd;border-radius:10px;background:#fff"
+      title="Laporan Website Kelompok 13">
+    </iframe>
+    <small class="muted">
+      Jika preview tidak muncul di browser Anda, klik tombol
+      <b>Lihat di Tab Baru</b> di atas.
+    </small>
+  </div>
+
+</section>
+ <!-- ============ SELESAI HALAMAN LAPORAN ============ -->
+
+ <section id="pengaturan" class="page"><div class="card"><h2>Pengaturan tampilan</h2><p>Mode tema disimpan di browser sehingga pilihan tetap digunakan saat halaman dibuka kembali pada browser yang sama.</p><button class="btn secondary" id="themeToggle2">Ganti mode terang/gelap</button></div><div class="card"><h2>Konfigurasi dasar PWA & offline</h2><p>Data disimpan di localStorage dan dapat dicadangkan secara lokal.</p><ul><li>Data kuesioner, aset, dan tema disimpan di localStorage.</li><li>Gunakan ekspor CSV untuk membuat cadangan data.</li></ul><button class="btn secondary" id="backupData">Unduh cadangan data JSON</button><label for="restoreFile">Pulihkan cadangan JSON</label><input id="restoreFile" type="file" accept="application/json"><div id="backupStatus" class="muted"></div></div><div class="card"><h3>Informasi aplikasi</h3><p>Kelompok 13 · Pengujian SUS dan Hak Cipta · Multi-file edition.</p><p class="muted">Tidak ada data yang dikirim ke server.</p></div></section>
+ </main><footer>Kelompok 13 · Pengujian SUS & Hak Cipta</footer>
+</div></div>
+
+<script src="video.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
